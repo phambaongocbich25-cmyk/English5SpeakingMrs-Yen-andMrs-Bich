@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English 5 Speaking</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;700&family=Pangolin&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --primary:#4A90E2;
+  --secondary:#6C5CE7;
+  --accent:#27AE60;
+  --error:#FF7F50;
+  --bg:#F4F8FB;
+  --white:#fff;
+  --gold:#F1C40F;
+}
+body{
+  font-family:'Lexend',sans-serif;
+  background:var(--bg);
+  margin:0;
+  padding:16px;
+}
+.container{
+  max-width:900px;
+  margin:auto;
+  background:#fff;
+  padding:24px;
+  border-radius:28px;
+  box-shadow:0 10px 30px rgba(0,0,0,.15);
+}
+.header-title{
+  text-align:center;
+  font-family:'Pangolin',cursive;
+  font-size:3rem;
+  color:var(--primary);
+}
+.sub-header{
+  text-align:center;
+  margin-bottom:20px;
+  color:#666;
+  font-weight:bold;
+}
+.mode-switch{
+  display:flex;
+  gap:10px;
+  background:#EAF1FB;
+  padding:6px;
+  border-radius:40px;
+}
+.mode-btn{
+  flex:1;
+  border:none;
+  padding:12px;
+  border-radius:30px;
+  font-weight:bold;
+  cursor:pointer;
+}
+.mode-btn.active{
+  background:var(--primary);
+  color:white;
+}
+.input-bar{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin:20px 0;
+}
+input,select,textarea{
+  width:100%;
+  padding:14px;
+  border-radius:18px;
+  border:2px solid #ddd;
+  font-size:16px;
+}
+.card{
+  background:#F9FBFF;
+  padding:20px;
+  border-radius:22px;
+  margin-bottom:20px;
+}
+.sample-box{
+  background:#fff;
+  padding:18px;
+  border-left:8px solid var(--accent);
+  border-radius:14px;
+  line-height:1.7;
+  font-size:1.1rem;
+}
+.btn-record{
+  background:linear-gradient(135deg,var(--primary),var(--secondary));
+  color:white;
+  border:none;
+  padding:18px;
+  border-radius:40px;
+  font-size:1.2rem;
+  width:100%;
+  font-weight:bold;
+}
+.btn-listen{
+  margin-top:12px;
+  border:2px solid var(--primary);
+  color:var(--primary);
+  background:white;
+  padding:8px 18px;
+  border-radius:30px;
+  font-weight:bold;
+}
+.correct{color:var(--accent);font-weight:bold}
+.fix{color:var(--error);font-weight:bold;text-decoration:underline;cursor:pointer}
+.feedback-area{
+  border:3px dashed #ccc;
+  padding:20px;
+  border-radius:20px;
+}
+#cert{
+  display:none;
+  margin-top:30px;
+  padding:40px;
+  border:12px solid #FDCB6E;
+  border-radius:20px;
+  text-align:center;
+  background:#FFFEF9;
+}
+.cert-head{
+  font-family:'Pangolin',cursive;
+  font-size:3rem;
+  color:#B8860B;
+}
+.cert-name{
+  font-family:'Pangolin',cursive;
+  font-size:2.8rem;
+  color:var(--secondary);
+  border-bottom:3px solid #ccc;
+  display:inline-block;
+  padding:0 30px;
+}
+.stars{
+  font-size:3.5rem;
+  color:var(--gold);
+}
+.footer-sig{
+  display:flex;
+  justify-content:space-around;
+  margin-top:50px;
+}
+.signature{
+  width:200px;
+  border-top:2px solid #999;
+  padding-top:8px;
+  font-family:'Pangolin',cursive;
+}
+@media(max-width:600px){
+  .input-bar{grid-template-columns:1fr}
+  .header-title{font-size:2.3rem}
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<div class="header-title">English 5 Speaking</div>
+<div class="sub-header">Luyện nói tiếng Anh chuẩn – sửa lỗi thông minh</div>
+
+<div class="mode-switch">
+  <button id="btnUnit" class="mode-btn active" onclick="setMode('unit')">Unit 1–20</button>
+  <button id="btnFree" class="mode-btn" onclick="setMode('free')">Free Speaking</button>
+</div>
+
+<div class="input-bar">
+  <input id="nameInp" placeholder="Tên học sinh">
+  <input id="classInp" placeholder="Lớp (VD: 5/3)">
+</div>
+
+<div id="unitSection" class="card">
+  <select id="unitSel" onchange="changeUnit()"></select>
+  <div id="sampleTxt" class="sample-box"></div>
+  <button class="btn-listen" onclick="playVoice(sampleTxt.innerText)">🔊 Nghe mẫu</button>
+</div>
+
+<div id="freeSection" class="card" style="display:none">
+  <div class="sample-box">
+    Tell me about your hobby, your dream job or your family.
+  </div>
+</div>
+
+<div class="card">
+  <textarea id="output" rows="3" placeholder="Lời con nói sẽ hiện ở đây"></textarea>
+  <button class="btn-record" onclick="startRec()">🎙️ NHẤN ĐỂ NÓI</button>
+</div>
+
+<div class="feedback-area">
+  <h3>🤖 Nhận xét</h3>
+  <div id="fbContent">Đang chờ con nói...</div>
+</div>
+
+<div id="cert">
+  <div class="cert-head">CERTIFICATE</div>
+  <p>OF EXCELLENT SPEAKING</p>
+  <div id="cName" class="cert-name">STUDENT</div>
+  <p>Lớp: <span id="cClass"></span></p>
+  <h3 id="cUnit"></h3>
+  <div id="cStars" class="stars"></div>
+  <div class="footer-sig">
+    <div class="signature">Mrs Tran Thi Kim Yen</div>
+    <div class="signature">Mrs Pham Thi Ngoc Bich</div>
+  </div>
+</div>
+
+</div>
+
+<script>
+/* ===== VOICE FIX FOR MOBILE ===== */
+let voices=[];
+function loadVoices(){voices=speechSynthesis.getVoices();}
+speechSynthesis.onvoiceschanged=loadVoices;
+loadVoices();
+
+function playVoice(text){
+  speechSynthesis.cancel();
+  if(!voices.length) voices=speechSynthesis.getVoices();
+  let u=new SpeechSynthesisUtterance(text);
+  u.voice=
+    voices.find(v=>v.lang==="en-GB")||
+    voices.find(v=>v.lang==="en-US")||
+    voices.find(v=>v.lang.startsWith("en"));
+  u.lang=u.voice?u.voice.lang:"en-GB";
+  u.rate=0.85; u.pitch=1.1;
+  speechSynthesis.speak(u);
+}
+
+/* ===== DATA UNIT 1–20 (ĐÚNG MẪU CÂU) ===== */
+const lessons={
+1:"I am Nam. I am in class 5A. I live in the countryside. My favourite colour is blue. My favourite animal is a dog.",
+2:"I live in a house. My house is at 25 Tran Phu Street. It is small but nice.",
+3:"He is my friend. He is from England. He is friendly and helpful.",
+4:"In my free time, I like reading books and playing football.",
+5:"I want to be a teacher because I want to teach children.",
+6:"The music room is on the second floor. Go straight and turn left.",
+7:"I like English because I like speaking English with my friends.",
+8:"The books are on the table. This ruler is mine.",
+9:"Last weekend, we were at the park. We played games together.",
+10:"Last month, we went to the zoo. We saw many animals.",
+11:"Yesterday, I helped my parents at home.",
+12:"At Tet, I will visit my grandparents and get lucky money.",
+13:"On my birthday, I will have a party with my friends.",
+14:"I do exercise every day to stay healthy.",
+15:"I have a headache. I should take a rest.",
+16:"It is hot and sunny in summer.",
+17:"The tortoise is slow but clever.",
+18:"I go to school by bike.",
+19:"I think Hoi An is beautiful.",
+20:"This summer, I am going to visit the beach."
+};
+
+const sel=document.getElementById("unitSel");
+for(let i=1;i<=20;i++) sel.innerHTML+=`<option value="${i}">Unit ${i}</option>`;
+changeUnit();
+
+function changeUnit(){
+  sampleTxt.innerText=lessons[sel.value];
+}
+
+/* ===== MODE ===== */
+let mode="unit";
+function setMode(m){
+  mode=m;
+  btnUnit.classList.toggle("active",m==="unit");
+  btnFree.classList.toggle("active",m==="free");
+  unitSection.style.display=m==="unit"?"block":"none";
+  freeSection.style.display=m==="free"?"block":"none";
+}
+
+/* ===== SPEECH RECOGNITION ===== */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const rec=new SR();
+rec.lang="en-US";
+
+function startRec(){rec.start();}
+rec.onresult=e=>{
+  let said=e.results[0][0].transcript;
+  output.value=said;
+  analyze(said);
+};
+
+function analyze(said){
+  let sample=lessons[sel.value].toLowerCase().split(" ");
+  let input=said.toLowerCase().split(" ");
+  let html="",mistake=0;
+  sample.forEach(w=>{
+    if(input.includes(w)) html+=`<span class="correct">${w}</span> `;
+    else{ html+=`<span class="fix" onclick="playVoice('${w}')">${w}</span> `; mistake++; }
+  });
+  fbContent.innerHTML=html;
+  showCert(mistake===0?5:4);
+}
+
+function showCert(stars){
+  cName.innerText=nameInp.value||"STUDENT";
+  cClass.innerText=classInp.value||"5";
+  cUnit.innerText="Unit "+sel.value;
+  cStars.innerText="⭐".repeat(stars);
+  cert.style.display="block";
+}
+</script>
+</body>
+</html>
